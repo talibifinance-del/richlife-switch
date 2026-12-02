@@ -152,6 +152,23 @@
   .vclose{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 14px);left:14px;width:46px;height:46px;border-radius:50%;
        border:0;background:#fff;color:var(--ink);font:900 24px/1 Heebo,sans-serif;cursor:pointer;z-index:2001}
 
+  /* testimonials (written) */
+  .wr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-top:46px}
+  .wr-head h3{font-size:clamp(21px,3.4vw,26px);font-weight:900;margin:0 0 6px}
+  .wcard{flex:none;width:clamp(170px,46vw,224px);scroll-snap-align:start;border:0;padding:0;background:none;cursor:zoom-in;text-align:right}
+  .wcard .th{display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#fff;
+       box-shadow:0 6px 20px rgba(30,43,37,.12);transition:transform .2s ease,box-shadow .2s ease}
+  .wcard:hover .th,.wcard:focus-visible .th{transform:translateY(-3px);box-shadow:0 12px 28px rgba(30,43,37,.18)}
+  .wcard img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .wcard.tall img{object-position:center}
+  .imodal{position:fixed;inset:0;z-index:2000;background:rgba(14,21,17,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+       padding:calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 16px)}
+  .imodal[hidden]{display:none}
+  .imodal img{max-width:min(600px,100%);max-height:calc(100% - 70px);object-fit:contain;border-radius:14px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .ibar{display:flex;gap:12px;align-items:center}
+  .ibar button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--ink);font:900 22px/1 Heebo,sans-serif;cursor:pointer}
+  .ibar span{color:#fff;font-weight:700;font-size:15px;min-width:64px;text-align:center}
+
   /* faq */
   details{background:#fff;border:1px solid var(--line);border-radius:14px;
           padding:16px 20px;margin-bottom:10px}
@@ -430,8 +447,81 @@
       <a class="vid" href="https://www.youtube.com/shorts/QoBhBqy0GdY" target="_blank" rel="noopener" data-id="QoBhBqy0GdY" aria-label="לצפות בהמלצה של מירי צ'יגירינסקי (1:19 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/QoBhBqy0GdY/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:19</span></span><span class="nm">מירי צ'יגירינסקי</span></a>
     </div>
     <p class="tst-hint">15 סרטונים, כל אחד בין דקה לשלוש. מחליקים הצידה כדי לראות את כולם.</p>
+    <div class="wr-head">
+      <div>
+        <h3>ומה הם כותבים לי בדרך</h3>
+        <p class="lead muted">הודעות ששלחו לי לקוחות במהלך הליווי ואחריו. הסתרתי שמות ותמונות פרופיל.</p>
+      </div>
+      <div class="tst-nav" aria-hidden="true">
+        <button type="button" id="wr-prev" tabindex="-1">›</button>
+        <button type="button" id="wr-next" tabindex="-1">‹</button>
+      </div>
+    </div>
+    <div class="tst" id="wr">
+      <button type="button" class="wcard tall" data-i="0" aria-label="להגדיל: רשימת דברים שהשתנו אחרי תהליך: החזר מס, חיסכון חודשי, קופות, שיפור הפנסיה ותוכנית השקעה"><span class="th"><img src="img/proof/w01.jpg" alt="רשימת דברים שהשתנו אחרי תהליך: החזר מס, חיסכון חודשי, קופות, שיפור הפנסיה ותוכנית השקעה" loading="lazy" width="640" height="1136"></span></button>
+      <button type="button" class="wcard" data-i="1" aria-label="להגדיל: הודעה מלקוחה: לפני הליווי פחדתי להסתכל באפליקציה של הבנק, והיום אני עוקבת ומשקיעה כל חודש"><span class="th"><img src="img/proof/w02.jpg" alt="הודעה מלקוחה: לפני הליווי פחדתי להסתכל באפליקציה של הבנק, והיום אני עוקבת ומשקיעה כל חודש" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="2" aria-label="להגדיל: הודעות וואטסאפ מלקוח על ההלוואה, החיסכון והכסף שנכנס כל חודש לקופה"><span class="th"><img src="img/proof/w03.jpg" alt="הודעות וואטסאפ מלקוח על ההלוואה, החיסכון והכסף שנכנס כל חודש לקופה" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="3" aria-label="להגדיל: משוב ארוך מלקוחה, מבחינה רגשית, התנהגותית ובמספרים"><span class="th"><img src="img/proof/w04.jpg" alt="משוב ארוך מלקוחה, מבחינה רגשית, התנהגותית ובמספרים" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="4" aria-label="להגדיל: סיכום תהליך של לקוחה: מעבר ממינוס קבוע לפלוס, חיסכון ותוכנית לעתיד"><span class="th"><img src="img/proof/w05.jpg" alt="סיכום תהליך של לקוחה: מעבר ממינוס קבוע לפלוס, חיסכון ותוכנית לעתיד" loading="lazy" width="720" height="1280"></span></button>
+      <button type="button" class="wcard" data-i="5" aria-label="להגדיל: הודעה מלקוחה: אני כבר חוסכת ורוצה להגדיל"><span class="th"><img src="img/proof/w06.jpg" alt="הודעה מלקוחה: אני כבר חוסכת ורוצה להגדיל" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="6" aria-label="להגדיל: סיכום חצי שנה עם לקוחה: מה השתנה בתזרים, בחיסכון ובהשקעות"><span class="th"><img src="img/proof/w07.jpg" alt="סיכום חצי שנה עם לקוחה: מה השתנה בתזרים, בחיסכון ובהשקעות" loading="lazy" width="640" height="1136"></span></button>
+      <button type="button" class="wcard" data-i="7" aria-label="להגדיל: הודעה מלקוחה: לא ידעתי כמה כסף יש לי, והיום אני יכולה לקנות דירה מההון שבניתי"><span class="th"><img src="img/proof/w08.jpg" alt="הודעה מלקוחה: לא ידעתי כמה כסף יש לי, והיום אני יכולה לקנות דירה מההון שבניתי" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="8" aria-label="להגדיל: סיפור לקוחה: כשהגיעה התזרים היה 500 ש״ח, והיום יש לה הון של כ-80,000 ש״ח"><span class="th"><img src="img/proof/w09.jpg" alt="סיפור לקוחה: כשהגיעה התזרים היה 500 ש״ח, והיום יש לה הון של כ-80,000 ש״ח" loading="lazy" width="760" height="1351"></span></button>
+      <button type="button" class="wcard" data-i="9" aria-label="להגדיל: הודעה מלקוחה: 4,600 ש״ח בחשבון ו-2,000 ש״ח נשארים בסוף החודש"><span class="th"><img src="img/proof/w10.jpg" alt="הודעה מלקוחה: 4,600 ש״ח בחשבון ו-2,000 ש״ח נשארים בסוף החודש" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="10" aria-label="להגדיל: רשימת דברים שהשתנו לזוג: תזרים יציב, חיסכון חודשי, קרן חירום ותוכנית השקעה"><span class="th"><img src="img/proof/w11.jpg" alt="רשימת דברים שהשתנו לזוג: תזרים יציב, חיסכון חודשי, קרן חירום ותוכנית השקעה" loading="lazy" width="640" height="1136"></span></button>
+      <button type="button" class="wcard" data-i="11" aria-label="להגדיל: הודעה מלקוחה: סגרתי את מסגרת האשראי ואני כבר לא בתזרים שלילי"><span class="th"><img src="img/proof/w12.jpg" alt="הודעה מלקוחה: סגרתי את מסגרת האשראי ואני כבר לא בתזרים שלילי" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="12" aria-label="להגדיל: הודעות מלקוחה על ההקלה, הביטחון והחיסכון שנבנה"><span class="th"><img src="img/proof/w13.jpg" alt="הודעות מלקוחה על ההקלה, הביטחון והחיסכון שנבנה" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="13" aria-label="להגדיל: הודעה מלקוחה: נתת לי את הביטחון לעשות את זה בעצמי"><span class="th"><img src="img/proof/w14.jpg" alt="הודעה מלקוחה: נתת לי את הביטחון לעשות את זה בעצמי" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard tall" data-i="14" aria-label="להגדיל: מפגישה עם לקוחה: התחלנו בתזרים שלילי של 6,700 ש״ח, ואחרי חודשיים כבר בחיסכון של 1,185 ש״ח"><span class="th"><img src="img/proof/w15.jpg" alt="מפגישה עם לקוחה: התחלנו בתזרים שלילי של 6,700 ש״ח, ואחרי חודשיים כבר בחיסכון של 1,185 ש״ח" loading="lazy" width="640" height="1136"></span></button>
+      <button type="button" class="wcard" data-i="15" aria-label="להגדיל: הודעה מלקוחה: סוף החודש כבר לא מפחיד אותי"><span class="th"><img src="img/proof/w16.jpg" alt="הודעה מלקוחה: סוף החודש כבר לא מפחיד אותי" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="16" aria-label="להגדיל: תשובה של לקוחה בשאלון באמצע התהליך: איך את מרגישה עכשיו"><span class="th"><img src="img/proof/w17.jpg" alt="תשובה של לקוחה בשאלון באמצע התהליך: איך את מרגישה עכשיו" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="17" aria-label="להגדיל: הודעה מלקוחה: בזכותך אני יודעת דברים שאמא שלי לא ידעה"><span class="th"><img src="img/proof/w18.jpg" alt="הודעה מלקוחה: בזכותך אני יודעת דברים שאמא שלי לא ידעה" loading="lazy" width="760" height="566"></span></button>
+      <button type="button" class="wcard tall" data-i="18" aria-label="להגדיל: שלושה משובים של לקוחות על השינוי שעברו"><span class="th"><img src="img/proof/w19.jpg" alt="שלושה משובים של לקוחות על השינוי שעברו" loading="lazy" width="760" height="1351"></span></button>
+      <button type="button" class="wcard" data-i="19" aria-label="להגדיל: הודעה מלקוחה: לבד לא הייתי עושה את זה"><span class="th"><img src="img/proof/w20.jpg" alt="הודעה מלקוחה: לבד לא הייתי עושה את זה" loading="lazy" width="760" height="950"></span></button>
+      <button type="button" class="wcard" data-i="20" aria-label="להגדיל: הודעה מלקוחה: פחות פחד, ואני מנהלת תקציב יחד עם בעלי"><span class="th"><img src="img/proof/w21.jpg" alt="הודעה מלקוחה: פחות פחד, ואני מנהלת תקציב יחד עם בעלי" loading="lazy" width="760" height="950"></span></button>
+    </div>
+    <p class="tst-hint">21 הודעות. לוחצים על הודעה כדי לקרוא אותה בגדול.</p>
   </div>
 </section>
+
+<div class="imodal" id="imodal" hidden role="dialog" aria-modal="true" aria-label="הודעה מלקוחה">
+  <img id="imimg" alt="">
+  <div class="ibar" dir="ltr">
+    <button type="button" id="imnext" aria-label="ההודעה הבאה">←</button>
+    <span id="impos" dir="rtl"></span>
+    <button type="button" id="imclose" aria-label="סגירה">×</button>
+    <button type="button" id="imprev" aria-label="ההודעה הקודמת">→</button>
+  </div>
+</div>
+<script>
+(function(){
+  var row = document.getElementById("wr"), cards = Array.prototype.slice.call(row.querySelectorAll(".wcard")),
+      m = document.getElementById("imodal"), img = document.getElementById("imimg"), pos = document.getElementById("impos"),
+      cur = 0, last = null;
+  function show(i){
+    cur = (i + cards.length) % cards.length;
+    var s = cards[cur].querySelector("img"); img.src = s.src; img.alt = s.alt;
+    pos.textContent = (cur + 1) + " מתוך " + cards.length;
+  }
+  function open(i, from){ last = from; show(i); m.hidden = false; document.body.style.overflow = "hidden"; document.getElementById("imclose").focus(); }
+  function close(){ m.hidden = true; document.body.style.overflow = ""; if (last) last.focus(); }
+  row.addEventListener("click", function(e){ var c = e.target.closest(".wcard"); if (c) open(+c.dataset.i, c); });
+  document.getElementById("imclose").addEventListener("click", close);
+  document.getElementById("imnext").addEventListener("click", function(){ show(cur + 1); });
+  document.getElementById("imprev").addEventListener("click", function(){ show(cur - 1); });
+  m.addEventListener("click", function(e){ if (e.target === m) close(); });
+  document.addEventListener("keydown", function(e){
+    if (m.hidden) return;
+    if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(cur + 1); else if (e.key === "ArrowRight") show(cur - 1);
+  });
+  var prev = document.getElementById("wr-prev"), next = document.getElementById("wr-next");
+  function step(){ return row.clientWidth * 0.8; }
+  prev.addEventListener("click", function(){ row.scrollBy({left: step(), behavior: "smooth"}); });
+  next.addEventListener("click", function(){ row.scrollBy({left: -step(), behavior: "smooth"}); });
+  function upd(){ var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth; prev.disabled = x < 4; next.disabled = x > max - 4; }
+  row.addEventListener("scroll", upd, {passive: true}); window.addEventListener("resize", upd); upd();
+})();
+</script>
 
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="סרטון המלצה">
   <button type="button" class="vclose" aria-label="סגירה">×</button>
