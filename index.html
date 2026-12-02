@@ -118,6 +118,40 @@
   .note{margin-top:24px;font-size:14.5px;color:var(--muted);
         border-right:2px solid var(--pine);padding-right:14px;max-width:64ch}
 
+  /* testimonials (video) */
+  .tst-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+  .tst-nav{display:flex;gap:8px;flex:none}
+  .tst-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;
+        color:var(--pine);font:900 20px/1 Heebo,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(30,43,37,.06)}
+  .tst-nav button:hover{border-color:var(--pine)}
+  .tst-nav button:disabled{opacity:.35;cursor:default}
+  .tst{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;
+       padding:8px 22px 20px;margin:26px -22px 0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tst::-webkit-scrollbar{display:none}
+  .vid{flex:none;width:clamp(148px,40vw,186px);scroll-snap-align:start;text-decoration:none;color:inherit;
+       background:none;border:0;padding:0;font:inherit;text-align:right;cursor:pointer}
+  .vid .th{position:relative;display:block;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:var(--wash);
+       box-shadow:0 6px 20px rgba(30,43,37,.13);transition:transform .2s ease,box-shadow .2s ease}
+  .vid:hover .th,.vid:focus-visible .th{transform:translateY(-3px);box-shadow:0 12px 28px rgba(30,43,37,.18)}
+  .vid img{width:100%;height:100%;object-fit:cover;display:block}
+  .vid .th::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(18,28,23,.55))}
+  .vid .pl{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;z-index:1;
+       background:rgba(255,255,255,.93);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+  .vid .pl::before{content:"";border-style:solid;border-width:10px 0 10px 16px;
+       border-color:transparent transparent transparent var(--pine);margin-left:4px}
+  .vid .dur{position:absolute;bottom:10px;left:10px;z-index:1;color:#fff;font-size:12.5px;font-weight:700;
+       background:rgba(0,0,0,.42);border-radius:999px;padding:1px 9px}
+  .vid .nm{display:block;margin-top:10px;font-size:15.5px;font-weight:700}
+  @media (max-width:700px){.tst-nav{display:none}}
+  .tst-hint{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .vmodal{position:fixed;inset:0;z-index:2000;background:rgba(14,21,17,.86);display:grid;place-items:center;padding:16px}
+  .vmodal[hidden]{display:none}
+  .vbox{height:min(86vh,calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;max-width:calc(100vw - 32px);
+       border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .vbox iframe{width:100%;height:100%;border:0;display:block}
+  .vclose{position:fixed;top:calc(env(safe-area-inset-top, 0px) + 14px);left:14px;width:46px;height:46px;border-radius:50%;
+       border:0;background:#fff;color:var(--ink);font:900 24px/1 Heebo,sans-serif;cursor:pointer;z-index:2001}
+
   /* faq */
   details{background:#fff;border:1px solid var(--line);border-radius:14px;
           padding:16px 20px;margin-bottom:10px}
@@ -364,6 +398,77 @@
     </div>
   </div>
 </section>
+
+<section class="tint" id="testimonials">
+  <div class="wrap">
+    <div class="eyebrow">// מי שכבר עברו את זה</div>
+    <div class="tst-head">
+      <div>
+        <h2>מה הם אומרים <span class="accent">אחרי התהליך.</span></h2>
+        <p class="lead muted">לקוחות שעברו את הליווי מספרים במילים שלהם איך זה היה לפני ומה השתנה.</p>
+      </div>
+      <div class="tst-nav" aria-hidden="true">
+        <button type="button" data-dir="prev" tabindex="-1">›</button>
+        <button type="button" data-dir="next" tabindex="-1">‹</button>
+      </div>
+    </div>
+    <div class="tst" id="tst">
+      <a class="vid" href="https://www.youtube.com/shorts/FwiwSrrbFm4" target="_blank" rel="noopener" data-id="FwiwSrrbFm4" aria-label="לצפות בהמלצה של ליעד (2:52 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/FwiwSrrbFm4/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:52</span></span><span class="nm">ליעד</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/f0gErJ4lLsY" target="_blank" rel="noopener" data-id="f0gErJ4lLsY" aria-label="לצפות בהמלצה של אושרת (2:43 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/f0gErJ4lLsY/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:43</span></span><span class="nm">אושרת</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/le5U0-2VewE" target="_blank" rel="noopener" data-id="le5U0-2VewE" aria-label="לצפות בהמלצה של ר׳ (2:11 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/le5U0-2VewE/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:11</span></span><span class="nm">ר׳</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/8uI0ljFwMqc" target="_blank" rel="noopener" data-id="8uI0ljFwMqc" aria-label="לצפות בהמלצה של זהבה (2:34 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/8uI0ljFwMqc/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:34</span></span><span class="nm">זהבה</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/RmsxYH6uxlw" target="_blank" rel="noopener" data-id="RmsxYH6uxlw" aria-label="לצפות בהמלצה של ספיר סולטן (1:50 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/RmsxYH6uxlw/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:50</span></span><span class="nm">ספיר סולטן</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/S-4Ngc6gVGs" target="_blank" rel="noopener" data-id="S-4Ngc6gVGs" aria-label="לצפות בהמלצה של עדן בינדר (2:54 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/S-4Ngc6gVGs/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:54</span></span><span class="nm">עדן בינדר</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/IeUfDlJkFwE" target="_blank" rel="noopener" data-id="IeUfDlJkFwE" aria-label="לצפות בהמלצה של נוי וצחי (2:25 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/IeUfDlJkFwE/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:25</span></span><span class="nm">נוי וצחי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/pMuU2DMy2aI" target="_blank" rel="noopener" data-id="pMuU2DMy2aI" aria-label="לצפות בהמלצה של ליעד (0:50 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/pMuU2DMy2aI/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">0:50</span></span><span class="nm">ליעד</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/HH1ddzPR4nM" target="_blank" rel="noopener" data-id="HH1ddzPR4nM" aria-label="לצפות בהמלצה של עמית (2:01 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/HH1ddzPR4nM/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:01</span></span><span class="nm">עמית</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/R-OwwqAO7s8" target="_blank" rel="noopener" data-id="R-OwwqAO7s8" aria-label="לצפות בהמלצה של מירי (0:57 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/R-OwwqAO7s8/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">0:57</span></span><span class="nm">מירי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/X7jQ2De2Tcs" target="_blank" rel="noopener" data-id="X7jQ2De2Tcs" aria-label="לצפות בהמלצה של שילת (0:38 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/X7jQ2De2Tcs/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">0:38</span></span><span class="nm">שילת</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/HyKui2AGlEA" target="_blank" rel="noopener" data-id="HyKui2AGlEA" aria-label="לצפות בהמלצה של יובל לסרי (1:22 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/HyKui2AGlEA/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:22</span></span><span class="nm">יובל לסרי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/Tcw2buJrQ40" target="_blank" rel="noopener" data-id="Tcw2buJrQ40" aria-label="לצפות בהמלצה של ספיר סלאמי (1:35 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/Tcw2buJrQ40/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:35</span></span><span class="nm">ספיר סלאמי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/KfcTAgCKRGs" target="_blank" rel="noopener" data-id="KfcTAgCKRGs" aria-label="לצפות בהמלצה של נורית דידי (2:22 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/KfcTAgCKRGs/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">2:22</span></span><span class="nm">נורית דידי</span></a>
+      <a class="vid" href="https://www.youtube.com/shorts/QoBhBqy0GdY" target="_blank" rel="noopener" data-id="QoBhBqy0GdY" aria-label="לצפות בהמלצה של מירי צ'יגירינסקי (1:19 דקות)"><span class="th"><img src="https://i.ytimg.com/vi/QoBhBqy0GdY/oar2.jpg" alt="" loading="lazy" width="270" height="480"><span class="pl"></span><span class="dur">1:19</span></span><span class="nm">מירי צ'יגירינסקי</span></a>
+    </div>
+    <p class="tst-hint">15 סרטונים, כל אחד בין דקה לשלוש. מחליקים הצידה כדי לראות את כולם.</p>
+  </div>
+</section>
+
+<div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="סרטון המלצה">
+  <button type="button" class="vclose" aria-label="סגירה">×</button>
+  <div class="vbox"></div>
+</div>
+<script>
+(function(){
+  var row = document.getElementById("tst"), modal = document.getElementById("vmodal"),
+      box = modal.querySelector(".vbox"), closeBtn = modal.querySelector(".vclose"), last = null;
+  function open(id, from){
+    last = from;
+    box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id +
+      '?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="סרטון המלצה"></iframe>';
+    modal.hidden = false; document.body.style.overflow = "hidden"; closeBtn.focus();
+  }
+  function close(){
+    box.innerHTML = ""; modal.hidden = true; document.body.style.overflow = "";
+    if (last) last.focus();
+  }
+  row.addEventListener("click", function(e){
+    var a = e.target.closest(".vid"); if (!a) return;
+    e.preventDefault(); open(a.dataset.id, a);
+  });
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", function(e){ if (e.target === modal) close(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !modal.hidden) close(); });
+  var prev = document.querySelector('.tst-nav [data-dir="prev"]'), next = document.querySelector('.tst-nav [data-dir="next"]');
+  function step(){ return row.clientWidth * 0.8; }
+  prev.addEventListener("click", function(){ row.scrollBy({left: step(), behavior: "smooth"}); });
+  next.addEventListener("click", function(){ row.scrollBy({left: -step(), behavior: "smooth"}); });
+  function upd(){
+    var x = Math.abs(row.scrollLeft), max = row.scrollWidth - row.clientWidth;
+    prev.disabled = x < 4; next.disabled = x > max - 4;
+  }
+  row.addEventListener("scroll", upd, {passive: true}); window.addEventListener("resize", upd); upd();
+})();
+</script>
 
 <section>
   <div class="wrap">
